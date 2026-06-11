@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Blog</title>
+    <style>
+        :root {
+            --primary-color: #333;
+            --background-color: #f4f4f4;
+            --card-color: #fff;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--primary-color);
+        }
+        header {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+        main {
+            padding: 2rem;
+            max-width: 800px;
+            margin: auto;
+        }
+        .post-card {
+            background: var(--card-color);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .post-meta {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        .like-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .like-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>EduLog: 교육학 인사이트</h1>
+    </header>
+
+    <main id="blog-container">
+        </main>
+
+    <script>
+        // 비동기적 확장성을 고려한 데이터 모델(Data Model) 정의
+        const blogPosts = [
+            {
+                id: 1,
+                title: "현대 교육철학의 패러다임 변화",
+                date: "2026-06-11",
+                excerpt: "학습자 중심 교육(Learner-Centered Education) 체제 하에서 교수자의 역할 변화와 구성주의적 교수학습 설계의 중요성을 고찰합니다.",
+                likes: 12
+            },
+            {
+                id: 2,
+                title: "고등교육에서의 인공지능(AI) 융합 방법론",
+                date: "2026-06-10",
+                excerpt: "생성형 AI를 교육공학적 도구로 활용할 때 발생하는 교수학적(Pedagogical) 이점과 윤리적 가이드라인에 대해 논의합니다.",
+                likes: 8
+            }
+        ];
+
+        // DOM 객체 렌더링 함수 (Rendering Function)
+        function renderPosts() {
+            const container = document.getElementById('blog-container');
+            container.innerHTML = ''; // 초기화
+
+            blogPosts.forEach(post => {
+                const article = document.createElement('article');
+                article.className = 'post-card';
+                
+                article.innerHTML = `
+                    <h2>${post.title}</h2>
+                    <p class="post-meta">게시일: ${post.date} | 추천수: <span id="like-count-${post.id}">${post.likes}</span></p>
+                    <p>${post.excerpt}</p>
+                    <button class="like-btn" onclick="incrementLikes(${post.id})">추천하기</button>
+                `;
+                
+                container.appendChild(article);
+            });
+        }
+
+        // 이벤트 핸들러(Event Handler): 추천수 증가 로직
+        function incrementLikes(postId) {
+            const post = blogPosts.find(p => p.id === postId);
+            if (post) {
+                post.likes++;
+                document.getElementById(`like-count-${postId}`).innerText = post.likes;
+            }
+        }
+
+        // 초기화 이벤트 리스너(Event Listener) 호출
+        document.addEventListener('DOMContentLoaded', renderPosts);
+    </script>
+</body>
+</html>
